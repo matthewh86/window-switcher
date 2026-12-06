@@ -44,7 +44,7 @@ jobs:
       run: cargo test --target=${{ matrix.target }} --all
 
     - name: Clippy
-      run: cargo clippy --all --all-targets
+      run: cargo clippy --all --all-targets -- -A clippy::chunks_exact_to_as_chunks
 
     - name: Format
       run: cargo fmt --all --check
